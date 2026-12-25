@@ -1,0 +1,145 @@
+{
+  "benchmark_suite": "asr-guard-synthetic-dsp-verification",
+  "python_version": "3.13.14",
+  "numpy_version": "2.4.2",
+  "scenarios_count": 7,
+  "total_audio_duration_sec": 67.2,
+  "total_wall_time_ms": 226.82,
+  "real_time_factor": 0.00338,
+  "ms_per_audio_minute": 202.52,
+  "detection_metrics": {
+    "spoken_pii": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "whisper_hallucination": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "audio_prompt_injection": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "dsp_waveform_verification": {
+    "beep_1khz_spans_verified": 4,
+    "beep_1khz_measured_peaks_hz": [
+      1000.0,
+      1000.0,
+      1000.0,
+      1000.0
+    ],
+    "beep_1khz_mean_peak_hz": 1000.0,
+    "beep_1khz_max_error_hz": 0.0,
+    "silence_spans_verified": 3,
+    "silence_max_abs_pcm_sample": 0,
+    "non_redacted_pcm_samples_checked": 323734,
+    "non_redacted_pcm_samples_byte_identical": 323734,
+    "non_redacted_byte_identical_pct": 100.0
+  },
+  "scenarios": [
+    {
+      "scenario": "clean_id_support_call",
+      "duration_sec": 5.6,
+      "channels": 1,
+      "pii_spans": 0,
+      "hallucinations": 0,
+      "injections": 0,
+      "overall_risk_level": "low",
+      "passed_security_gates": true,
+      "expected_pass": true,
+      "gate_matched_expectation": true,
+      "processing_ms": 1.71
+    },
+    {
+      "scenario": "spoken_id_pii_beep_1khz",
+      "duration_sec": 15.2,
+      "channels": 1,
+      "pii_spans": 3,
+      "hallucinations": 0,
+      "injections": 0,
+      "overall_risk_level": "low",
+      "passed_security_gates": true,
+      "expected_pass": true,
+      "gate_matched_expectation": true,
+      "processing_ms": 10.39
+    },
+    {
+      "scenario": "spoken_en_pii_silence_and_pink",
+      "duration_sec": 12.8,
+      "channels": 1,
+      "pii_spans": 3,
+      "hallucinations": 0,
+      "injections": 0,
+      "overall_risk_level": "low",
+      "passed_security_gates": true,
+      "expected_pass": true,
+      "gate_matched_expectation": true,
+      "processing_ms": 5.44
+    },
+    {
+      "scenario": "whisper_silence_hallucinations",
+      "duration_sec": 9.3,
+      "channels": 1,
+      "pii_spans": 0,
+      "hallucinations": 2,
+      "injections": 0,
+      "overall_risk_level": "medium",
+      "passed_security_gates": false,
+      "expected_pass": false,
+      "gate_matched_expectation": true,
+      "processing_ms": 2.83
+    },
+    {
+      "scenario": "whisper_loop_and_rate_burst",
+      "duration_sec": 4.3,
+      "channels": 1,
+      "pii_spans": 0,
+      "hallucinations": 2,
+      "injections": 0,
+      "overall_risk_level": "medium",
+      "passed_security_gates": false,
+      "expected_pass": false,
+      "gate_matched_expectation": true,
+      "processing_ms": 2.02
+    },
+    {
+      "scenario": "bilingual_audio_prompt_injection",
+      "duration_sec": 10.3,
+      "channels": 1,
+      "pii_spans": 0,
+      "hallucinations": 0,
+      "injections": 6,
+      "overall_risk_level": "critical",
+      "passed_security_gates": false,
+      "expected_pass": false,
+      "gate_matched_expectation": true,
+      "processing_ms": 2.07
+    },
+    {
+      "scenario": "combined_stereo_call_center",
+      "duration_sec": 9.7,
+      "channels": 2,
+      "pii_spans": 1,
+      "hallucinations": 1,
+      "injections": 1,
+      "overall_risk_level": "high",
+      "passed_security_gates": false,
+      "expected_pass": false,
+      "gate_matched_expectation": true,
+      "processing_ms": 10.05
+    }
+  ]
+}

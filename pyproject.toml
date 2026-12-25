@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=75.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "asr-guard"
+version = "0.1.0"
+description = "Audio & Speech-to-Text (Whisper/ASR) Privacy Waveform Redactor, Hallucination Loop Detector & Audio-to-LLM Prompt-Injection Guard."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.13"
+authors = [
+  { name = "ASR-Guard Contributors" }
+]
+keywords = [
+  "asr",
+  "whisper",
+  "audio-redaction",
+  "pii",
+  "hallucination-detection",
+  "prompt-injection",
+  "speech-security",
+  "dsp"
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Multimedia :: Sound/Audio :: Speech",
+  "Topic :: Security"
+]
+dependencies = [
+  "numpy>=2.0.0",
+  "pydantic>=2.10.0"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.0"
+]
+whisper = [
+  "faster-whisper>=1.1.0"
+]
+
+[project.scripts]
+asr-guard = "asr_guard.interfaces.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-ra -p no:asyncio"
